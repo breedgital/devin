@@ -1,0 +1,26 @@
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 20, 55, 0.15);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 20, 55, 0.3);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 20, 55, 0.15) transparent;
+}
