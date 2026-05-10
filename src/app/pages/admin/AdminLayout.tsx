@@ -9,14 +9,22 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    () => typeof window !== "undefined" && !!localStorage.getItem("isAdminLoggedIn"),
+  );
 
   // Vérifier si l'utilisateur est connecté
   useEffect(() => {
-    const isLoggedIn = localStorage.getItem("isAdminLoggedIn");
+    const isLoggedIn = !!localStorage.getItem("isAdminLoggedIn");
     if (!isLoggedIn) {
       navigate("/admin/login");
     }
+    setIsAuthenticated(isLoggedIn);
   }, [navigate]);
+
+  if (!isAuthenticated) {
+    return null;
+  }
 
   const handleLogout = () => {
     localStorage.removeItem("isAdminLoggedIn");

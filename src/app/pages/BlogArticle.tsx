@@ -42,7 +42,9 @@ export default function BlogArticle() {
   const { slug } = useParams<{ slug: string }>();
   const [bookmarked, setBookmarked] = useState(false);
   const [shared, setShared] = useState(false);
-  const article = slug ? getStoredBlogArticles().find((item) => item.slug === slug) : null;
+  const article = slug
+    ? getStoredBlogArticles().find((item) => item.slug === slug && item.status === "Publie")
+    : null;
 
   const handleShare = async () => {
     const url = window.location.href;

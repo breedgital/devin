@@ -53,6 +53,8 @@ function articleToForm(article: BlogArticle): ArticleForm {
     content: article.content
       .map((block) => {
         if (block.type === "list") return block.items.map((item) => `- ${item}`).join("\n");
+        if (block.type === "heading") return `## ${block.text}`;
+        if (block.type === "subheading") return `### ${block.text}`;
         return block.text;
       })
       .join("\n\n"),
@@ -68,6 +70,16 @@ function formToContent(content: string) {
       const lines = part.split("\n").map((line) => line.trim()).filter(Boolean);
       if (lines.every((line) => line.startsWith("- "))) {
         return { type: "list" as const, items: lines.map((line) => line.replace(/^- /, "")) };
+      }
+
+      if (lines.length === 1) {
+        const single = lines[0];
+        if (single.startsWith("### ")) {
+          return { type: "subheading" as const, text: single.slice(4).trim() };
+        }
+        if (single.startsWith("## ")) {
+          return { type: "heading" as const, text: single.slice(3).trim() };
+        }
       }
 
       return { type: "paragraph" as const, text: part };
@@ -410,7 +422,7 @@ export default function AdminArticles() {
                   rows={8}
                   value={form.content}
                   onChange={(event) => handleChange("content", event.target.value)}
-                  placeholder="Séparez les paragraphes par une ligne vide. Commencez les listes avec - "
+                  placeholder="Séparez les blocs par une ligne vide. Préfixez les titres avec ## et les sous-titres avec ###. Commencez les listes avec - "
                   className="w-full px-4 py-3 rounded-xl border outline-none focus:border-[#FF5C35]"
                   style={{ borderColor: "rgba(11,20,55,0.15)" }}
                 />
